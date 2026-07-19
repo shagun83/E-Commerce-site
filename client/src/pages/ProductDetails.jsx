@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 
+const API = import.meta.env.VITE_API_URL;
+
 function ProductDetails({ cart, setCart }) {
   const { id } = useParams();
 
@@ -13,11 +15,10 @@ function ProductDetails({ cart, setCart }) {
 
   async function getProduct() {
     try {
-      const res = await axios.get(`http://localhost:5000/api/products/${id}`);
-
+      const res = await axios.get(`${API}/api/products/${id}`);
       setProduct(res.data);
     } catch (error) {
-      console.log(error);
+      console.log("Error fetching product:", error);
     }
   }
 

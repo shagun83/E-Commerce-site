@@ -3,6 +3,8 @@ import axios from "axios";
 import ProductCard from "../components/ProductCard";
 import "./Products.css";
 
+const API = import.meta.env.VITE_API_URL;
+
 function Products() {
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
@@ -14,9 +16,7 @@ function Products() {
 
   async function getProducts() {
     try {
-      const response = await axios.get(
-        "https://e-commerce-backend-qcb3.onrender.com/api/products",
-      );
+      const response = await axios.get(`${API}/api/products`);
 
       console.log(response.data);
       setProducts(response.data);
@@ -51,11 +51,8 @@ function Products() {
         onChange={(e) => setCategory(e.target.value)}
       >
         <option value="All">All Categories</option>
-
         <option value="Mobile">Mobile</option>
-
         <option value="Laptop">Laptop</option>
-
         <option value="Headphones">Headphones</option>
       </select>
 
